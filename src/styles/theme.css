@@ -1,0 +1,51 @@
+/*
+  Design tokens for the ReelRoom design system.
+  data-theme is set on <html> by ThemeScript/ThemeToggle (see src/components/theme).
+  Falls back to the OS preference when no theme has been chosen yet.
+*/
+:root,
+:root[data-theme="dark"] {
+  --bg: #12141a;
+  --surface: #1a1d25;
+  --surface-2: #20242e;
+  --line: #2a2e3a;
+  --ink: #eeeae2;
+  --ink-dim: #8d919e;
+  --amber: #e8a13c;
+  --amber-dim: #e8a13c33;
+  --teal: #3ea8a0;
+  --shadow-thumb-1: #2a2f3d, #1c2029;
+  --shadow-thumb-2: #3d2a3f, #1c2029;
+  --shadow-thumb-3: #1f3d38, #1c2029;
+  --shadow-thumb-4: #3f331f, #1c2029;
+  --shadow-thumb-5: #242a3f, #1c2029;
+  --hero-bg: #232733, #151821;
+  --hero-fade-top: rgba(18, 20, 26, 0.97);
+  --hero-fade-bot: rgba(18, 20, 26, 0.15);
+  --ghost-border: #ffffff3a;
+  --dur-bg: #000000b0;
+  --btn-play-ink: var(--bg);
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --surface-2: #eeeae1;
+  --line: #dcd6c8;
+  --ink: #211f1a;
+  --ink-dim: #6b6659;
+  --amber: #c9791a;
+  --amber-dim: #c9791a2b;
+  --teal: #237b73;
+  --shadow-thumb-1: #e4dfd0, #f1eee5;
+  --shadow-thumb-2: #f0dde7, #f1eee5;
+  --shadow-thumb-3: #d9ece6, #f1eee5;
+  --shadow-thumb-4: #f2e6cc, #f1eee5;
+  --shadow-thumb-5: #dee2f0, #f1eee5;
+  --hero-bg: #ece6d6, #f8f5ec;
+  --hero-fade-top: rgba(246, 243, 236, 0.97);
+  --hero-fade-bot: rgba(246, 243, 236, 0.15);
+  --ghost-border: #00000024;
+  --dur-bg: #ffffffc0;
+  --btn-play-ink: #f6f3ec;
+}
