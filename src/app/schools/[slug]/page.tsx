@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { FilmGrid } from "@/components/film/film-grid";
-import { SCHOOLS, FILMS } from "@/lib/mock-data";
+import { getSchoolBySlug, getFilmsBySchoolSlug } from "@/lib/queries";
 
 export default async function SchoolDetailPage({
   params,
@@ -9,10 +9,10 @@ export default async function SchoolDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const school = SCHOOLS.find((s) => s.slug === slug);
+  const school = await getSchoolBySlug(slug);
   if (!school) notFound();
 
-  const films = FILMS.filter((f) => f.school?.slug === slug);
+  const films = await getFilmsBySchoolSlug(slug);
 
   return (
     <AppShell>

@@ -3,12 +3,18 @@ import { AppShell } from "@/components/layout/app-shell";
 import { FilmHero } from "@/components/film/film-hero";
 import { FilmGrid } from "@/components/film/film-grid";
 import { SchoolPill } from "@/components/school/school-pill";
-import { FEATURED_FILM, FILMS, SCHOOLS } from "@/lib/mock-data";
+import { getFeaturedFilm, getFilms, getSchools } from "@/lib/queries";
 
-export default function DiscoverPage() {
+export default async function DiscoverPage() {
+  const [featuredFilm, films, schools] = await Promise.all([
+    getFeaturedFilm(),
+    getFilms(),
+    getSchools(),
+  ]);
+
   return (
     <AppShell>
-      <FilmHero film={FEATURED_FILM} />
+      {featuredFilm && <FilmHero film={featuredFilm} />}
 
       <section>
         <div className="section-head">
@@ -18,7 +24,7 @@ export default function DiscoverPage() {
           </div>
           <div className="section-link">XEM TẤT CẢ →</div>
         </div>
-        <FilmGrid films={FILMS} />
+        <FilmGrid films={films} />
       </section>
 
       <section>
@@ -29,7 +35,7 @@ export default function DiscoverPage() {
           </div>
         </div>
         <div className="pills">
-          {SCHOOLS.map((school) => (
+          {schools.map((school) => (
             <SchoolPill key={school.id} school={school} />
           ))}
           <Link href="/schools" className="pill accent">

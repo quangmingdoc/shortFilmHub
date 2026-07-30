@@ -1,6 +1,6 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { FilmGrid } from "@/components/film/film-grid";
-import { FILMS } from "@/lib/mock-data";
+import { getFilmsByDirectorUsername } from "@/lib/queries";
 
 export default async function ProfilePage({
   params,
@@ -8,6 +8,7 @@ export default async function ProfilePage({
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
+  const films = await getFilmsByDirectorUsername(username);
 
   return (
     <AppShell>
@@ -24,7 +25,7 @@ export default async function ProfilePage({
             <h2>PHIM ĐÃ NỘP</h2>
           </div>
         </div>
-        <FilmGrid films={FILMS} />
+        <FilmGrid films={films} />
       </section>
     </AppShell>
   );

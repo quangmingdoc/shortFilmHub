@@ -1,9 +1,9 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { formatViewCount } from "@/lib/utils";
-import { FILMS } from "@/lib/mock-data";
+import { getLeaderboard } from "@/lib/queries";
 
-export default function LeaderboardPage() {
-  const ranked = [...FILMS].sort((a, b) => b.viewCount - a.viewCount);
+export default async function LeaderboardPage() {
+  const ranked = await getLeaderboard();
 
   return (
     <AppShell>

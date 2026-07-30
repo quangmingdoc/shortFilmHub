@@ -1,8 +1,10 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { SchoolPill } from "@/components/school/school-pill";
-import { SCHOOLS } from "@/lib/mock-data";
+import { getSchools } from "@/lib/queries";
 
-export default function SchoolsPage() {
+export default async function SchoolsPage() {
+  const schools = await getSchools();
+
   return (
     <AppShell>
       <section>
@@ -13,7 +15,7 @@ export default function SchoolsPage() {
           </div>
         </div>
         <div className="pills">
-          {SCHOOLS.map((school) => (
+          {schools.map((school) => (
             <SchoolPill key={school.id} school={school} />
           ))}
         </div>

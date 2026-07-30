@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
-import { CREWS } from "@/lib/mock-data";
+import { getCrewBySlug } from "@/lib/queries";
 
 export default async function CrewDetailPage({
   params,
@@ -8,7 +8,7 @@ export default async function CrewDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const crew = CREWS.find((c) => c.slug === slug);
+  const crew = await getCrewBySlug(slug);
   if (!crew) notFound();
 
   return (

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
-import { CREWS } from "@/lib/mock-data";
+import { getCrews } from "@/lib/queries";
 
-export default function CrewsPage() {
+export default async function CrewsPage() {
+  const crews = await getCrews();
+
   return (
     <AppShell>
       <section>
@@ -13,7 +15,7 @@ export default function CrewsPage() {
           </div>
         </div>
         <div className="grid4">
-          {CREWS.map((crew) => (
+          {crews.map((crew) => (
             <Link key={crew.id} href={`/crews/${crew.slug}`} className="card">
               <div className="card-body">
                 <div className="card-title">{crew.name}</div>

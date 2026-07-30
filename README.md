@@ -6,7 +6,7 @@ bảng xếp hạng, và cho phép sinh viên nộp phim của mình.
 ## Stack
 
 - **Next.js 16** (App Router, TypeScript) — `src/app`
-- **Prisma + PostgreSQL** cho dữ liệu — `prisma/schema.prisma`
+- **Prisma + MySQL** cho dữ liệu — `prisma/schema.prisma`, MySQL chạy qua Docker (`docker-compose.yml`)
 - Design system CSS thuần (biến theme dark/light) — `src/styles`
 
 ## Cấu trúc thư mục
@@ -22,7 +22,7 @@ src/
     leaderboard/            bảng xếp hạng
     upload/                 form nộp phim
     profile/[username]/     trang cá nhân
-    api/films/              route API mẫu (đọc từ mock-data, sau này đổi sang Prisma)
+    api/films/              route API đọc phim qua lib/queries.ts (Prisma)
     layout.tsx              root layout: fonts, ThemeScript (chống nháy theme)
     page.tsx                trang Khám phá (home)
     globals.css             import theme.css + design-system.css
@@ -35,7 +35,7 @@ src/
 
   lib/
     db.ts                   Prisma client singleton
-    mock-data.ts            dữ liệu mẫu — xoá dần khi nối Prisma thật
+    queries.ts              hàm truy vấn Prisma, map sang type Film/School/Crew
     nav.ts                  cấu hình menu điều hướng
     utils.ts                format thời lượng / lượt xem
 
@@ -46,7 +46,9 @@ src/
   types/index.ts             Film, School, Crew
 
 prisma/schema.prisma          User, School, Crew, CrewMember, Film, Comment, Like
+prisma/seed.ts                dữ liệu mẫu (trường, ê-kíp, đạo diễn, phim) để nạp vào MySQL
 design/                       mockup HTML/CSS/JS tĩnh gốc — chỉ để tham chiếu thiết kế
+docker-compose.yml            container MySQL 8.4 cho môi trường dev
 ```
 
 ## Theme sáng / tối
@@ -59,12 +61,15 @@ design/                       mockup HTML/CSS/JS tĩnh gốc — chỉ để tha
 
 ```bash
 npm install
-cp .env.example .env   # điền DATABASE_URL thật
-npm run db:generate    # generate Prisma client
-npm run db:migrate     # khi đã có Postgres, tạo bảng theo schema
+cp .env.example .env    # DATABASE_URL mặc định đã khớp với docker-compose.yml
+npm run docker:up       # chạy MySQL 8.4 trong Docker (cổng 3306)
+npm run db:generate     # generate Prisma client
+npm run db:migrate      # tạo bảng theo schema.prisma (hỏi tên migration đầu tiên)
+npm run db:seed         # nạp dữ liệu mẫu: trường, ê-kíp, đạo diễn, phim
 npm run dev
 ```
 
-Hiện `lib/mock-data.ts` đang cấp dữ liệu cho toàn bộ trang để UI chạy được ngay
-mà chưa cần database. Khi nối Prisma thật, thay các import từ `mock-data`
-bằng query qua `lib/db.ts` trong từng route/page (Server Component).
+Muốn xem/sửa dữ liệu bằng UI: `npm run db:studio` (Prisma Studio, http://localhost:5555).
+Muốn dừng MySQL: `npm run docker:down` (dữ liệu vẫn giữ lại trong Docker volume `mysql-data`).
+
+Toàn bộ trang đọc dữ liệu qua `lib/queries.ts` (Prisma), không còn dùng mock data.

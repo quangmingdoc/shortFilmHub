@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { formatDuration, formatViewCount } from "@/lib/utils";
-import { FILMS } from "@/lib/mock-data";
+import { getFilmBySlug } from "@/lib/queries";
 
 export default async function FilmDetailPage({
   params,
@@ -9,7 +9,7 @@ export default async function FilmDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const film = FILMS.find((f) => f.slug === slug);
+  const film = await getFilmBySlug(slug);
   if (!film) notFound();
 
   return (
